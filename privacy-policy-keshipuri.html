@@ -41,10 +41,13 @@
     <p>購入状態（チケット残数・今月のサブスク利用枚数）は、再インストールや機種変更時に引き継ぐため、Apple の iCloud キーバリューストアに保存されます。これらは数値のみで、プリントの内容は含まれません。</p>
 
     <h2>3. 外部サービスへの送信（AIによる手書き消去）</h2>
-    <p>本アプリは、手書きの消去処理のために、開発者が運用する中継サーバー（Cloudflare Workers）を経由して、画像生成AIサービスへプリント画像を送信します。</p>
+    <p>本アプリは、手書きの消去処理のために、プリント画像を以下の第三者サービスへ送信します。送信は、ユーザーが新規処理を行い、送信前の同意および確認を経たときにのみ発生します。</p>
     <ul>
-        <li><strong>送信される内容</strong>: 消去処理の対象となるプリント画像のみ。</li>
-        <li><strong>利用目的</strong>: 手書きを消去した画像を生成するためだけに使用します。</li>
+        <li><strong>Cloudflare, Inc.</strong>（Cloudflare Workers）: 開発者が運用する中継サーバーとして、API通信の中継およびレート制限にのみ利用します。画像は保存しません。</li>
+        <li><strong>Google LLC</strong>（Google Gemini API）: 手書きを消去した画像を生成するためにのみ利用します。送信される画像は、AIモデルの学習には使用されません（有料ティアで運用）。</li>
+    </ul>
+    <ul>
+        <li><strong>送信される内容</strong>: 消去処理の対象となるプリント画像のみ（位置情報・連絡先・アカウント情報は送信しません）。送信前に、ユーザーは端末内で名前・学校名・点数などを隠すことができます。</li>
         <li><strong>保存について</strong>: 画像は処理のためだけに使用され、本アプリおよび開発者のサーバーに保存・公開されることはありません。</li>
         <li><strong>不正利用防止</strong>: 過度な利用を防ぐため、個人を特定しない端末単位の識別子を一時的に用いる場合があります。</li>
     </ul>
@@ -85,10 +88,13 @@
     <p>Purchase state (remaining tickets and the number of sheets used this month) is stored in Apple's iCloud key-value store so it can carry over on reinstall or when switching devices. This is numeric data only and does not include worksheet content.</p>
 
     <h2>3. Data sent to external services (AI handwriting removal)</h2>
-    <p>To erase handwriting, the app sends worksheet images to an AI image service through a relay server operated by the developer (Cloudflare Workers).</p>
+    <p>To erase handwriting, the app sends worksheet images to the following third-party services. Transmission occurs only when you process a new sheet and after you have given consent and reviewed the image before sending.</p>
     <ul>
-        <li><strong>What is sent</strong>: Only the worksheet image to be processed.</li>
-        <li><strong>Purpose</strong>: Solely to generate an image with the handwriting erased.</li>
+        <li><strong>Cloudflare, Inc.</strong> (Cloudflare Workers): Used only as the developer's relay server for API communication and rate limiting. Images are not stored.</li>
+        <li><strong>Google LLC</strong> (Google Gemini API): Used only to generate an image with the handwriting erased. Images sent are not used to train AI models (operated on a paid tier).</li>
+    </ul>
+    <ul>
+        <li><strong>What is sent</strong>: Only the worksheet image to be processed (no location, contacts, or account information). Before sending, you can hide names, school names, and scores on your device.</li>
         <li><strong>Storage</strong>: Images are used only for processing and are not stored or published by the app or the developer's server.</li>
         <li><strong>Abuse prevention</strong>: A non-identifying, device-level identifier may be used temporarily to prevent excessive use.</li>
     </ul>
@@ -129,10 +135,13 @@
     <p>购买状态（剩余券数、当月已用张数）保存在 Apple 的 iCloud 键值存储中，以便重装或换机时继承。这些仅为数值数据，不包含讲义内容。</p>
 
     <h2>3. 发送到外部服务（AI擦除手写）</h2>
-    <p>为擦除手写，本应用会通过开发者运营的中继服务器（Cloudflare Workers）将讲义图片发送给AI图像服务。</p>
+    <p>为擦除手写，本应用会将讲义图片发送给以下第三方服务。仅在你处理新讲义，并在发送前给予同意并确认图片后才会发生发送。</p>
     <ul>
-        <li><strong>发送内容</strong>: 仅发送待处理的讲义图片。</li>
-        <li><strong>用途</strong>: 仅用于生成擦除手写后的图片。</li>
+        <li><strong>Cloudflare, Inc.</strong>（Cloudflare Workers）: 仅作为开发者的中继服务器，用于API通信中转和限流。不保存图片。</li>
+        <li><strong>Google LLC</strong>（Google Gemini API）: 仅用于生成擦除手写后的图片。发送的图片不会被用于训练AI模型（以付费层运营）。</li>
+    </ul>
+    <ul>
+        <li><strong>发送内容</strong>: 仅发送待处理的讲义图片（不发送位置、通讯录或账号信息）。发送前你可在设备内隐藏姓名、学校、分数。</li>
         <li><strong>存储</strong>: 图片仅用于处理，不会被本应用或开发者服务器保存或公开。</li>
         <li><strong>防止滥用</strong>: 为防止过度使用，可能临时使用不可识别个人的设备级标识符。</li>
     </ul>
